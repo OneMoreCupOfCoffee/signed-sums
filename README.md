@@ -1,41 +1,59 @@
 # An unbounded gap for signed Littlewood–Offord sums
 
-[**Nicholas Beauchamp**](https://orcid.org/0009-0003-4940-3863) · Research preprint · 18 December 2026 · [Version 1](https://github.com/OneMoreCupOfCoffee/signed-sums/releases/tag/v1)
+[**Nicholas Beauchamp**](https://orcid.org/0009-0003-4940-3863) · Research preprint · 18 December 2026 · [Version 2](https://github.com/OneMoreCupOfCoffee/signed-sums/releases/tag/v2)
 
-[Read the paper](paper/signed-sums.pdf) · [TeX source](paper/main.tex) · [Lean supplement](https://github.com/OneMoreCupOfCoffee/signed-sums/releases/download/v1/signed-sums-lean-supplement.zip) · [Reproduction guide](REPRODUCTION.md)
+[Read the paper](paper/signed-sums.pdf) · [TeX source](paper/main.tex) · [Lean supplement](https://github.com/OneMoreCupOfCoffee/signed-sums/releases/download/v2/signed-sums-lean-supplement.zip) · [Reproduction guide](REPRODUCTION.md)
 
-## When can signs lose?
+## Can choosing the signs always give the most likely sum?
 
-Choose three numbers independently and uniformly, with replacement, from **{0, 4, 8, 15, 16, 17, 30}**. Of the 343 ordered triples, 17 satisfy $X+Y=2Z$. Even if we choose the three signs and target to maximize the number of matches, no signed sum has more than 16 matches at a single target.
+Choose three numbers $X,Y,Z$ independently and uniformly from the seven integers **0, 4, 8, 15, 16, 17, 30**, allowing repetitions. Before drawing them, choose a plus or minus sign for each number and a target. How often can the signed sum equal the target?
 
-This refutes [Conjecture 1 of Juškevičius and Kurauskas, §5, page 18](https://arxiv.org/pdf/1912.08770v2#page=18) for three summands in one dimension. The comparison keeps the same law on both sides.
+There are 343 equally likely ordered triples. No choice succeeds for more than 16 triples, and $X+Y-Z=0$ attains that number. Now give the last number twice the weight. The equation $X+Y-2Z=0$ holds for 17 triples. In each of those triples, $Z$ is the midpoint of $X$ and $Y$.
 
-## How a one-triple difference grows
+[Juškevičius and Kurauskas, Conjecture 1, page 18](https://arxiv.org/pdf/1912.08770v2#page=18) proposed that a suitable choice of signs could match or beat every choice of nonzero real coefficients. The same three draws appear on both sides of the comparison. The extra midpoint triple disproves the conjecture in one dimension.
 
-Use the seven numbers as base-256 digits. Choose each of the three numbers uniformly from all words of length $m$ in these digits, allowing leading zeroes. A scalar output fixes every output digit, even after applying the signed or midpoint form. This gives the exact probabilities
+## How one extra triple becomes an unbounded ratio
 
-$$
-\Pr(X+Y=2Z)=(17/343)^m,\qquad
-\max_{w\in\{-1,1\}^3,\ t\in\mathbb Z}\Pr(w_1X+w_2Y+w_3Z=t)=(16/343)^m.
-$$
+Write each number with two base-256 digits chosen independently from the same set. Every possible output digit lies between −90 and 90. Two distinct integers in that range differ by less than 256, so the sum determines its last output digit. Subtract that digit and divide by 256 to recover the next one.
 
-Their ratio grows as $(17/16)^m$. The number of draws stays three and the law changes with $m$. Both probabilities tend to zero. This argument does not address the distinct comparison in Conjecture 2.
+The midpoint equation must hold at both positions. It therefore has $17^2=289$ solutions. The best signed sum has $16^2=256$. With $m$ digits, the probabilities are $(17/343)^m$ and $(16/343)^m$. Both tend to zero, while their ratio $(17/16)^m$ grows without bound. The number of draws stays fixed at three. The distribution changes with the digit count.
 
-## What to check
+## Where to find the proof
 
-Start with [the formal statement](odd/review/Question.lean), [the proof of the counterexample](odd/review/Seal.lean) and [the combined result](odd/powers/Joint.lean). Lean proves the exact counts at every encoding length and separation for any natural multiplier. The paper explains why this refutes the cited conjecture and extends the conclusion to real multipliers.
+| Question | Lean source |
+| --- | --- |
+| In what order are the signs, coefficients and target chosen? | [Review.question](odd/review/Question.lean) |
+| Where is the counterexample proved? | [Review.certified](odd/review/Seal.lean) |
+| How are the exact probabilities proved at each length? | [OddPower.mid, best and ceiling](odd/powers/Unbounded.lean) |
+| What does the combined theorem say? | [Review.both](odd/powers/Joint.lean) proves the counterexample and separation for every natural multiplier. |
+
+To exceed any fixed real multiplier, choose a natural number larger than it and apply the last result. Section 4 of the paper explains how the other conjecture, which uses reference distributions, differs.
+
+## Repeat the counts
+
+From the repository root, use Python 3.11 or later.
 
 ~~~sh
 python -I -B verify.py audit
 python -I -B verify.py integer
 ~~~
 
-These commands inspect the proof inventory and repeat the finite counts. As a control, base 10 keeps the 49 two-digit inputs distinct but merges outputs and loses the advantage. The [reproduction guide](REPRODUCTION.md) describes rebuilding the proofs and replaying the export with Nanoda.
+The first command checks the proof files against their recorded hashes. The second counts triples. Look for 17 versus 16 and 289 versus 256. The final test deliberately uses base 10, where different output words can have the same value. Its counts of 403 versus 483 show why the encoding matters.
 
-## Release and attribution
+The [reproduction guide](REPRODUCTION.md) describes how to rebuild the Lean proofs and run a second proof checker. The [release](https://github.com/OneMoreCupOfCoffee/signed-sums/releases/tag/v2) contains a PDF, the TeX source archive, the standalone Lean supplement and file hashes. To rebuild the PDF, run `pdflatex -no-shell-escape -halt-on-error main.tex` three times in the paper directory.
 
-Run the quick checks from the repository root with Python 3.11 or later. To rebuild the paper, run `pdflatex -no-shell-escape -halt-on-error main.tex` twice in the paper directory. The [release](https://github.com/OneMoreCupOfCoffee/signed-sums/releases/tag/v1) includes the PDF, a single-file TeX archive, a standalone Lean supplement with proof exports, and SHA-256 digests. The [notices](notices/) identify upstream dependencies and their terms.
+## Version history
 
-Nicholas Beauchamp directed the investigation of which relationships survive order-based representations and requested formal verification. OpenAI Codex identified the specific conjecture, searched for examples, developed the counterexample and its amplification, wrote the proofs and the Lean and Python code, reviewed the literature and drafted and revised the manuscript.
+The revision connects the midpoint example to the quantifiers in the conjecture and explains why the digit counts multiply. The mathematical results and Lean sources are unchanged.
 
-The text is primarily AI-generated. The contributor reported no portion of the mathematical contribution both checked and understood by a human at initial release. The formal checks apply to the stated Lean results. Independent specialist review and priority assessment remain open.
+[Version 1 on GitHub](https://github.com/OneMoreCupOfCoffee/signed-sums/releases/tag/v1) · [Version 1 on Hexagon](https://hexagonmath.org/abs/2612.03874v1)
+
+## Corrections and attribution
+
+Please [open an issue](https://github.com/OneMoreCupOfCoffee/signed-sums/issues) with the paper version and page or theorem number. For a reproduction problem, include the command, software versions and the first error. Remove personal paths and credentials before posting.
+
+Nicholas Beauchamp directed the investigation and requested formal verification. OpenAI Codex identified the conjecture, searched for examples, developed the mathematical argument, wrote the Lean and Python code, checked the literature and drafted and revised the paper.
+
+AI generated most of the text. For the original submission, Nicholas Beauchamp reported that no human had both checked and understood any part of the mathematical contribution. This preprint has not been peer reviewed.
+
+The [notices](notices/) give the source revisions and terms for third-party materials. This release specifies no separate open-source license for the original code.

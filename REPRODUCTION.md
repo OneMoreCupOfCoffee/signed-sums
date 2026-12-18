@@ -1,5 +1,7 @@
 # An unbounded gap for signed Littlewood–Offord sums
 
+Version 2 · 18 December 2026
+
 ## What the proof checks
 
 Read [Review.question](odd/review/Question.lean) alongside [Conjecture 1 in §5, page 18](https://arxiv.org/pdf/1912.08770v2#page=18). The Lean statement specializes the conjecture to three independent, identically distributed integer variables. The sign choice precedes the arbitrary nonzero real coefficients and real target. Both sides use the same variables. The supremum on the right equals a maximum for the finite laws here.
@@ -7,6 +9,8 @@ Read [Review.question](odd/review/Question.lean) alongside [Conjecture 1 in §5,
 * [Review.certified](odd/review/Seal.lean) refutes this special case using the uniform law on {0, 4, 8, 15, 16, 17, 30}.
 * [OddPower.mid, best and ceiling](odd/powers/Unbounded.lean) prove for each digit count m that the midpoint probability is (17/343)ᵐ and the largest signed point mass is (16/343)ᵐ. The latter is attained by X + Y − Z at zero. [Encode.lean](odd/powers/Encode.lean) handles the base-256 encoding, including uniqueness of output digits.
 * [Review.both](odd/powers/Joint.lean) combines the refutation with [Amplification.separation](odd/powers/Amplification.lean). For any natural multiplier C, the construction uses m = 16C + 1 digits. The extension to any finite real multiplier follows on paper by choosing a larger natural number. The distribution changes with m.
+
+In the paper, $q(W)$ denotes the largest point mass of a random vector. In [Law.lean](odd/powers/Law.lean), `OddPower.q` assigns the uniform weight to an individual word. The code expresses the largest signed atom as a supremum over integer targets.
 
 ## Quick checks
 
@@ -43,17 +47,33 @@ Read `evidence/export/readback.txt` to compare the mathematical statements with 
 
 ## Rebuild from the Lean sources
 
-Use a fresh project output directory, Lean 4.34.0 and a built [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/5ed2965256430c3649e86755f9576b54eca72435). With Git, elan and Lake installed, prepare the dependencies in a separate working directory.
+Use a fresh project output directory, Lean 4.34.0 and a built [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/5ed2965256430c3649e86755f9576b54eca72435). Start in the directory containing `verify.py`. With Git, elan and Lake installed, use a new sibling directory for the dependencies.
 
 ~~~sh
 elan toolchain install leanprover/lean4:v4.34.0
-git clone https://github.com/leanprover-community/mathlib4.git mathlib
-cd mathlib
-git checkout 5ed2965256430c3649e86755f9576b54eca72435
+git clone https://github.com/leanprover-community/mathlib4.git ../signed-mathlib
+cd ../signed-mathlib
+git checkout --detach 5ed2965256430c3649e86755f9576b54eca72435
 lake exe cache get
 ~~~
 
-If the cache is incomplete, build the missing dependencies with Lake. The [revision list](notices/sources.json) gives the upstream sources. Back in the supplement root, set these environment variables to absolute paths.
+If the cache is incomplete, build the missing dependencies with Lake. The [revision list](notices/sources.json) gives the upstream sources. The scripts use the prefix `CUBE_` for historical reasons. In a POSIX shell, if you followed the commands above, use the following lines.
+
+~~~sh
+cd -
+export CUBE_LEAN="$(elan which lean)"
+export CUBE_MATHLIB="$(cd ../signed-mathlib && pwd)"
+~~~
+
+In PowerShell, save your starting directory with `$project = (Get-Location).Path` before cloning Mathlib. From the Mathlib checkout after the cache step, run
+
+~~~powershell
+$env:CUBE_LEAN = (elan which lean).Trim()
+$env:CUBE_MATHLIB = (Get-Location).Path
+Set-Location -LiteralPath $project
+~~~
+
+The path variables have the following meanings.
 
 | Variable | Value |
 | --- | --- |

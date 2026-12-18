@@ -9,7 +9,7 @@
 \setlength{\emergencystretch}{2em}
 \clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000\raggedbottom
 \makeatletter
-\def\ps@dossier{\def\@oddhead{\sffamily\footnotesize\color{ink}\textbf{BEAUCHAMP}\ \ / \ \ CONCENTRATION\hfill PREPRINT v1\ \ \textbar\ \ 18 DEC 2026}%
+\def\ps@dossier{\def\@oddhead{\sffamily\footnotesize\color{ink}\textbf{BEAUCHAMP}\ \ / \ \ CONCENTRATION\hfill PREPRINT v2\ \ \textbar\ \ 18 DEC 2026}%
 \def\@oddfoot{\sffamily\footnotesize\color{ink}Probability and combinatorics\hfill \thepage}%
 \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \renewcommand\section{\@startsection{section}{1}{\z@}{-2.3ex plus -0.4ex minus -0.2ex}{0.7ex}{\normalfont\large\bfseries\color{ink}}}
@@ -17,7 +17,6 @@
 \makeatother
 \pagestyle{dossier}
 \newcommand{\heading}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{2pt}}
-\newcommand{\lab}[1]{{\small\sffamily\bfseries\color{accent}#1}}
 \newcommand{\file}[1]{{\small\ttfamily\detokenize{#1}}}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\R}{\mathbb R}
@@ -29,23 +28,24 @@
 {\large\href{https://orcid.org/0009-0003-4940-3863}{Nicholas Beauchamp}}\hfill {\sffamily\small 18 December 2026}
 \par\smallskip
 \textbf{Abstract.}
-Let \(X,Y,Z\) be independent draws from the same uniform distribution on a
-finite set of integers. The probability that \(X+Y=2Z\) can exceed the
-largest point mass of every signed sum of \(X,Y,Z\) by an arbitrarily
-large factor. A seven-element set gives a ratio of \(17/16\), disproving
-Conjecture~1 of Ju\v{s}kevi\v{c}ius and Kurauskas (arXiv:1912.08770v2) in dimension one
-with three summands. Encoding independent copies as digits raises this
-ratio to any positive integer power. The distribution varies with the
-power. Both sides of each comparison use exactly the same law.
+We exhibit a set of seven integers with the following property.
+For three independent uniform draws \(X,Y,Z\) from this set,
+\(X+Y=2Z\) holds for 17 of the 343 ordered triples, while each
+signed sum of the three draws takes any given value at most 16 times.
+This disproves Conjecture~1 of Ju\v{s}kevi\v{c}ius and Kurauskas
+(arXiv:1912.08770v2). Encoding independent copies as base-256 digits
+gives a ratio of \((17/16)^m\) for any positive integer \(m\).
+The distribution changes with \(m\) and is the same on both sides
+of each comparison.
 \par\smallskip{\color{ink}\hrule height 0.55pt}
 
 \section*{1. The question}
 
-For a lattice-valued random vector \(W\) write
-\(q(W)=\max_{k\in\Z^d}\Pp(W=k)\).
-For independent, identically distributed random vectors
-\(X_1,\ldots,X_n\) in \(\Z^d\), Ju\v{s}kevi\v{c}ius and Kurauskas
-\cite[\S5, Conjecture~1]{jk} proposed the existence of
+For a random vector \(W\) in \(\Z^d\), write
+\(q(W)=\max_{k\in\Z^d}\Pp(W=k)\) for its largest point mass.
+Let \(X_1,\ldots,X_n\) be independent, identically distributed
+random vectors in \(\Z^d\). Ju\v{s}kevi\v{c}ius and Kurauskas
+\cite[\S5, Conjecture~1]{jk} conjectured that one can choose signs
 \(w\in\pmset^n\) such that
 \[
    \Pp\!\left(\sum_{i=1}^n a_iX_i=x\right)
@@ -53,9 +53,9 @@ For independent, identically distributed random vectors
    \qquad
    (a\in(\R\setminus\{0\})^n,\ x\in\R^d).
 \]
-The signs are chosen before the real coefficients and target.
-For even \(n\) the authors give the comparison in Corollary~1(b).
-Already \(n=3\) is different.
+The same signs must work for every choice of nonzero real coefficients
+and every target. The authors prove the comparison for even \(n\)
+in Corollary~1(b). We consider \(n=3\) and \(d=1\).
 
 For three independent uniform draws \(X,Y,Z\) from a finite
 nonempty set \(B\subset\Z\), put
@@ -63,8 +63,11 @@ nonempty set \(B\subset\Z\), put
  M(B)=\Pp(X+Y-2Z=0),\qquad
  S(B)=\max_{w\in\pmset^3}q(w_1X+w_2Y+w_3Z).
 \]
-Thus \(M\) refers to one prescribed target for one coefficient list.
-The signed sum gets to choose both its signs and its target.
+Take coefficients \((1,1,-2)\) and target zero in the conjecture.
+The left side is the probability that \(Z\) is the midpoint of \(X\)
+and \(Y\). The right side is at most \(S(B)\), since we maximize over
+all signs and targets in defining \(S\). Thus the conjecture would
+imply \(M(B)\le S(B)\) for every such \(B\).
 
 \begin{theorem}\label{thm}
 Let \(A=\{0,4,8,15,16,17,30\}\). For every integer \(m\ge1\) let
@@ -76,57 +79,51 @@ Then \(|B_m|=7^m\) and
  \boxed{\quad M(B_m)=\left(\frac{17}{343}\right)^m,\qquad
  S(B_m)=\left(\frac{16}{343}\right)^m.\quad}
 \]
-In every case the signs \(+,+,-\) attain the signed maximum at zero.
+The signed sum \(X+Y-Z\) attains the maximum at zero for every \(m\).
 \end{theorem}
 
-In particular, no universal constant multiplying the right side
-of the proposed inequality suffices, even if the signs may be chosen
-after the coefficients. The advantage is multiplicative. Both
-probabilities tend to zero.
+For \(m=1\) we have \(B_1=A\) and \(M(A)>S(A)\). As \(m\) grows,
+both probabilities tend to zero, while their ratio \((17/16)^m\)
+tends to infinity. Thus no constant factor suffices, even if the
+signs are chosen after the coefficients.
 
-\section*{2. Counting a single digit}
+\section*{2. Counting triples on the seven-element set}
 
-The key is to have many pair sums equal to twice another element,
-while few of the most frequent sums fall in any translate of \(A\)
-or \(-A\). Define
+Fixing \(Z=z\) reduces each count to a count of pairs. For example,
+when \(z=4\), the pairs \((0,8),(4,4),(8,0)\) all have midpoint \(z\).
+Write \(R(s)=\#\{(x,y)\in A^2:x+y=s\}\).
+\newpage
+The 21 pairs with \(x<y\) give distinct sums
 \[
- R(s)=\#\{(x,y)\in A^2:x+y=s\}.
-\]
-The 21 pairs with \(x<y\) give 21 distinct sums, namely
-\[
- \begin{gathered}
- 4,\ 8,\ 12,\ 15,\ 16,\ 17,\ 19,\ 20,\ 21,\ 23,\ 24,\\
+ 4,\ 8,\ 12,\ 15,\ 16,\ 17,\ 19,\ 20,\ 21,\ 23,\ 24,\
  25,\ 30,\ 31,\ 32,\ 33,\ 34,\ 38,\ 45,\ 46,\ 47.
- \end{gathered}
 \]
-Each gives two ordered pairs. Diagonal pairs contribute one at
-each of \(0,8,16,30,32,34,60\). Thus \(R=3\) precisely on
-\(T=\{8,16,30,32,34\}\), with \(R\le2\) elsewhere. Five
-of the seven possible midpoints allow three ordered pairs each.
-The other two allow only a diagonal pair. Hence
+Each occurs twice among ordered pairs. The seven diagonal pairs
+contribute one each at \(0,8,16,30,32,34,60\). Five of these values
+also appear in the list above. Thus \(R(s)=3\) on \(T=\{8,16,30,32,34\}\)
+and \(R(s)\le2\) elsewhere. In particular
 \[
- 343M(A)=\sum_{z\in A}R(2z)=5\cdot3+2=17 .
+ 343M(A)=\sum_{z\in A}R(2z)=5\cdot3+2\cdot1=17.
 \]
 
-Permuting the draws leaves their joint law unchanged. Negating
-all signs simply reverses the target. It therefore suffices to
-count triples giving \(X+Y-Z=t\) or \(X+Y+Z=t\), respectively
-\[
- N_-(t)=\sum_{z\in A}R(t+z),\qquad
- N_+(t)=\sum_{z\in A}R(t-z).
-\]
-If at most two arguments of \(R\) lie in \(T\), the count is at most
-\(2\cdot3+5\cdot2=16\).
-For the first sum, the number of arguments in \(T\) is the
-multiplicity of \(t\) in the difference column below. For the
-second, use the sum column. The entries within each row follow
-the increasing order of \(z\in A\).
+Permuting the draws preserves their joint law, and negating every
+sign reverses the target. Thus it suffices to count triples with
+\(X+Y-Z=t\) or \(X+Y+Z=t\). Write \(N_-(t)\) and \(N_+(t)\) for the
+respective counts. Each is a sum of seven values of \(R\), one per
+choice of \(z\). At least three arguments must lie in \(T\) to exceed
+16, since \(2\cdot3+5\cdot2=16\).
+
+For \(N_-\), a pair sum \(s\in T\) contributes when \(t=s-z\).
+For \(N_+\), the test is \(t=s+z\). Thus we need only examine targets
+appearing at least three times in one column of the table, where
+\(z\) runs through \(A\) in increasing order.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.13}
 \begin{tabular}{@{}rll@{}}
 \toprule
-\(s\in T\) & \(s-z\) & \(s+z\)\\
+\(s\in T\) & \(N_-(t)=\sum_{z\in A}R(t+z)\) & \(N_+(t)=\sum_{z\in A}R(t-z)\)\\
+ & Targets \(t=s-z\) & Targets \(t=s+z\)\\
 \midrule
 8  & \(8,4,\mathbf0,-7,-8,-9,-22\) & \(8,12,16,23,24,25,\mathbf{38}\)\\
 16 & \(16,12,8,1,\mathbf0,-1,-14\)& \(16,20,24,31,32,33,46\)\\
@@ -137,103 +134,96 @@ the increasing order of \(z\in A\).
 \end{tabular}
 \end{center}
 
-The only targets of multiplicity at least three are \(0\) in the
-first column of values and \(38\) in the second. At these targets,
+Only \(0\) in the difference column and \(38\) in the sum column
+occur three times, and no target occurs more often. Substitution gives
 \[
  \begin{aligned}
  N_-(0)&=1+2+3+2+3+2+3=16,\\
  N_+(38)&=2+3+3+2+0+2+3=15.
  \end{aligned}
 \]
-Thus \(343S(A)=16\), with equality at \(X+Y-Z=0\).
-This proves Theorem~\ref{thm} for \(m=1\).
+Thus \(343S(A)=16\), proving Theorem~\ref{thm} for \(m=1\).
 
-\section*{3. Keeping the sum in one dimension}
+\section*{3. Why the counts multiply}
 
-For any integer vector \(v=(v_0,\ldots,v_{m-1})\), put
-\(E(v)=\sum_{j=0}^{m-1}256^jv_j\).
-The map \(E\) is injective on \([-90,90]^m\cap\Z^m\).
-Indeed, equality of two encodings implies that their first
-entries differ by a multiple of 256 of absolute value at most 180.
-The two entries agree. Subtract their common value, divide by 256
-and repeat. In particular, \(B_m\) has \(7^m\) elements.
+A signed sum of three digits from \(A\) lies in \([-90,90]\).
+The midpoint expression \(x+y-2z\) lies in \([-60,60]\).
+In either case, two output digits differ by at most 180, so they
+must agree if they are congruent modulo 256.
 
-Choose three independent uniform words in \(A^m\) and encode them
-by \(E\). This gives three independent uniform draws from \(B_m\).
-For either the midpoint form or any fixed choice of signs, linearity
-expresses the scalar result as \(E(v)\), where \(v_j\) is the
-form applied to the three digits at position \(j\).
-Every signed output digit lies in \([-90,90]\), and every
-midpoint output digit in \([-60,60]\). Consequently a scalar
-target, if attained, determines every output digit. Uniqueness
-on just the input words would be insufficient here.
+For \(E(v)=\sum_{j=0}^{m-1}256^j v_j\), this proves injectivity on
+\([-90,90]^m\cap\Z^m\). Reduce \(E(v)\) modulo 256 to recover
+\(v_0\), subtract \(v_0\), divide by 256 and repeat. In particular,
+\(E\) maps \(A^m\) bijectively to \(B_m\), so \(|B_m|=7^m\).
 
-The choices of digit triples at different positions are independent.
-For the midpoint form, target zero requires the zero output at
-every position, giving \(17^m\) triples of words. Each signed
-target has at most \(16^m\) preimages, and the signs \(+,+,-\)
-attain this count at zero. Division by \(343^m\) proves the
-two identities of Theorem~\ref{thm}. Since
-\((17/16)^m\ge 1+m/16\), the ratio exceeds any fixed constant.
-\hfill\(\square\)
+Draw three independent uniform words from \(A^m\) and apply \(E\)
+to each. For either the midpoint form or a fixed signed sum, linearity
+gives the result \(E(v)\), where \(v_j\) is the output on the digits
+at position \(j\). Thus each attainable target fixes all output digits.
+
+For two digits, a midpoint requires zero in both positions, giving
+\(17^2=289\) triples. Each signed target has at most \(16^2=256\)
+triples. In general, the \(m\) independent positions give \(17^m\)
+midpoint triples and at most \(16^m\) triples for any signed target.
+The sum \(X+Y-Z\) attains the bound at zero, with 16 choices in
+each position. Dividing by the \(343^m\) equally likely triples proves
+Theorem~\ref{thm}.\hfill\(\square\)
 
 \section*{4. Scope of the comparison}
 
-The proposed inequality keeps the law of the summands fixed on
-both sides. Conjecture~2 in~\cite{jk} and Conjecture~1.3
-in~\cite{k} compare with reference variables specified by bounds
-on concentration. The construction here does not decide those
-questions. Marsiglietti and Melbourne~\cite[Theorem~3.1]{mm}
-reduce to signs by majorization for finitely supported, independent
-log-concave integer variables. Their definition requires interval
-support. The gaps in \(A\) exclude this hypothesis.
+Conjecture~1 keeps the law of the summands fixed on both sides.
+Conjecture~2 in~\cite{jk} and Conjecture~1.3 in~\cite{k} compare
+with reference variables specified by bounds on concentration.
+Our counterexample does not resolve those questions.
+Marsiglietti and Melbourne~\cite[Theorem~3.1]{mm} prove that for
+independent, finitely supported log-concave integer variables,
+a signed sum majorizes the sum with any given nonzero real coefficients.
+Their definition requires interval support. The gaps in \(A\)
+exclude that hypothesis.
 
-The construction fixes the number of draws and varies the distribution.
-It gives no conclusion for a single distribution as the number of
-summands increases. We make no claim that seven is the smallest
-possible support or that the midpoint form is optimal over all
-real coefficient choices.
+We fix three draws and vary the law. The result gives no conclusion
+for a fixed law as the number of draws grows. We make no claim that
+seven is the smallest possible support or that the midpoint form
+is optimal over all real coefficients for \(A\).
 
 \section*{5. Formalization and verification}
 
-The Lean proof of the single-digit counts checks each integer target
-in range and excludes the rest by bounds on the summands.
-The supplement includes separate counting scripts. The proof does
-not rely on their output.
+In the \href{https://github.com/OneMoreCupOfCoffee/signed-sums/releases/tag/v2}{Lean~4 supplement},
+\file{Review.question} in \file{odd/review/Question.lean} states the
+consequence of Conjecture~1 for three independent, identically distributed
+integer variables, with real coefficients and a real target.
+The definition uses the supremum over integer targets, which is attained
+for the finite laws here. In \file{odd/review/Seal.lean},
+\file{Review.certified} proves the negation of \file{Review.question}.
+Section~1 explains how this special case relates to the original conjecture.
 
-The file \file{odd/review/Question.lean} states the necessary
-case \(n=3,d=1\) on a probability space, with joint independence,
-identical distributions and real coefficients and targets.
-The supremum over integer targets agrees with the signed maximum
-for the finite law here. The proof in \file{odd/review/Seal.lean}
-negates this statement. The identification of this special case
-with a consequence of Conjecture~1 is a reading of the source.
+The formal proof checks every integer target in range and excludes
+the rest by bounds on the summands. Separate counting scripts
+reproduce the calculation independently of the Lean proof.
 
 In \file{odd/powers/Unbounded.lean}, the lemmas \file{mid},
-\file{best} and \file{ceiling} give the midpoint probability,
-the attained signed probability and the bound for every sign
-choice, respectively, for each encoding length.
-The combined theorem \file{Review.both} in \file{odd/powers/Joint.lean}
-pairs the refutation with the existence, for each natural multiplier
-\(C\), of a law giving a larger ratio. Its proof takes \(m=16C+1\).
-The conclusion for arbitrary finite real multipliers follows by
-choosing a larger natural number.
+\file{best} and \file{ceiling} in the namespace \file{OddPower} give the midpoint probability, the
+attained signed probability and the upper bound for all signs at
+each length. In \file{odd/powers/Joint.lean}, \file{Review.both}
+combines the refutation with a result for every natural multiplier
+\(C\). Taking \(m=16C+1\) gives \((17/16)^m\ge 1+m/16>C\).
+For any real multiplier we may choose a larger natural number.
 
 The local Lean 4.34.0 build recorded 14 project modules and 61 reports
 on axiom dependencies. Nanoda checked 22,057 declarations in the
-combined export with only propositional extensionality, classical choice
-and quotient soundness permitted. The \href{https://github.com/OneMoreCupOfCoffee/signed-sums/releases/tag/v1}{proof supplement} gives versions and
-reproduction instructions. These local checks leave independent
-reproduction, specialist assessment and priority open.
+combined export with only propositional extensionality, classical
+choice and quotient soundness permitted. The supplement includes
+reproduction instructions. Independent reproduction, specialist
+assessment and priority remain open.
 
 \section*{Contributions and use of AI}
 
 Nicholas Beauchamp directed the investigation of which relationships
 survive order-based representations and requested formal verification.
-OpenAI Codex was used extensively to identify the specific conjecture,
-search for examples, derive the finite construction and its amplification,
-develop the proofs, implement the Lean and Python code, search the
-literature, and draft and revise the text. Exploratory computation guided the choice of support.
+OpenAI Codex identified the conjecture, searched for examples, developed
+the construction, its amplification and the proofs, wrote the Lean and
+Python code, surveyed the literature and drafted and revised the text.
+Exploratory computations guided the choice of the seven integers.
 
 \begingroup\small
 \begin{thebibliography}{9}
@@ -245,7 +235,7 @@ T.~Ju\v{s}kevi\v{c}ius and V.~Kurauskas,
 \S5, p.~18, Conjecture~1. See also the
 \href{https://web.vu.lt/mif/v.kurauskas/files/2020/08/general_200704.pdf\#page=11}{author version}, \S5, p.~11,
 and \href{https://doi.org/10.1002/rsa.20977}{\emph{On the Littlewood--Offord problem for arbitrary distributions}},
-\emph{Random Structures Algorithms} \textbf{58} (2021), 370--380.
+\emph{Random Structures \& Algorithms} \textbf{58} (2021), 370--380.
 
 \bibitem{k}
 V.~Kurauskas, \emph{An asymptotically optimal bound for the concentration function of a sum of independent integer random variables},
