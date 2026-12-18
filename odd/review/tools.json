@@ -1,0 +1,12 @@
+{
+  "revisions": {
+    "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+    "exporter": "076e8e57707e813375e8f9da8bf989799ace9680",
+    "mathlib": "5ed2965256430c3649e86755f9576b54eca72435"
+  },
+  "executables": {
+    "lean.exe": "a8040e2cab341c12116ab591fed9f761816f5f6b08554f6cc1680e86dfbba0a2",
+    "nanoda_bin.exe": "bad563e13c8e777e5162d2df42f796a404353c9353feb95b240f310c30683c43",
+    "lean4export.exe": "f92313f73c9e1d421cf1517664152c2550c4a58c6351fa0618341ca97375a6e8"
+  }
+}
